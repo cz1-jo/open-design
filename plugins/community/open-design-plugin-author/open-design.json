@@ -1,0 +1,54 @@
+{
+  "specVersion": "1.0",
+  "name": "open-design-plugin-author",
+  "version": "0.1.0",
+  "description": "Author a complete, locally-validated Open Design plugin from a single natural-language workflow description: scaffold the folder, write SKILL.md and open-design.json, resolve plugin.repo via gated gh auth, and run the local validate/pack/install loop.",
+  "mode": "agent",
+  "task": {
+    "kind": "authoring"
+  },
+  "inputs": [
+    {
+      "name": "workflow",
+      "type": "string",
+      "required": true,
+      "description": "Natural-language description of the reusable workflow the generated plugin should perform."
+    },
+    {
+      "name": "outputFolder",
+      "type": "string",
+      "required": false,
+      "default": "generated-plugin",
+      "description": "Folder name to scaffold the plugin into."
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "required": false,
+      "description": "GitHub login or org for plugin.repo. Omit to let the agent resolve it from gh auth status; never a placeholder."
+    }
+  ],
+  "context": [
+    {
+      "type": "skill",
+      "path": "SKILL.md"
+    },
+    {
+      "type": "doc",
+      "path": "docs/plugins-spec.md",
+      "required": true,
+      "description": "Authoritative plugin spec; overrides any assumed field shape or enum value."
+    }
+  ],
+  "pipeline": [
+    { "step": "read-spec", "description": "Read docs/plugins-spec.md as source of truth." },
+    { "step": "capture-workflow", "description": "Extract workflow, inputs, outputs, tools from the prompt." },
+    { "step": "scaffold", "description": "Create the output folder with SKILL.md and open-design.json." },
+    { "step": "resolve-repo", "description": "Gate plugin.repo on gh --version / gh auth status; omit if unresolved." },
+    { "step": "validate", "description": "Run od plugin validate, then pack, then install --source." },
+    { "step": "report", "description": "Single summary turn, then stop." }
+  ],
+  "plugin": {
+    "repo": "cz1-jo/open-design-plugin-author"
+  }
+}

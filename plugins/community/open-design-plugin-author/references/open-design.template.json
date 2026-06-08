@@ -1,0 +1,14 @@
+{
+  "specVersion": "1.0",
+  "name": "<plugin-name>",
+  "version": "0.1.0",
+  "description": "<what the plugin does, specific and slightly pushy>",
+  "mode": "agent",
+  "task": { "kind": "authoring" },
+  "inputs": [
+    { "name": "<input>", "type": "string", "required": true, "description": "<...>" }
+  ],
+  "context": [
+    { "type": "skill", "path": "SKILL.md" }
+  ]
+}
